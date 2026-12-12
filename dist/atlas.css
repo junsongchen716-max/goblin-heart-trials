@@ -1,0 +1,51 @@
+.front-end{min-height:100svh;background:#13131e;color:#fff0d8}
+.front-end ::selection{background:#e9bf7a;color:#1b1722}
+.title-screen{min-height:100svh;display:grid;align-items:center;position:relative;isolation:isolate;padding:clamp(30px,8vw,112px);background:#171827 url("art/05-boss.jpg") 62% 52% / cover no-repeat}
+.title-screen::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#161421 0%,#181523ec 22%,#1b17259c 49%,#1b17251c 83%),linear-gradient(0deg,#151421 0%,transparent 32%)}
+.title-screen::after{content:"";position:absolute;inset:clamp(10px,2vw,26px);border:1px solid #dbbb8466;pointer-events:none}
+.title-copy{max-width:38rem;padding:1rem 0}
+.sigil{display:block;width:68px;height:36px;color:#edc785;margin-bottom:20px}
+.title-copy h1{font-size:clamp(3.7rem,8.8vw,6rem);line-height:1.04;letter-spacing:.03em;text-shadow:0 8px 18px #100d1b9c}
+.title-copy>p:not(.title-meta){max-width:24rem;margin:24px 0 28px;color:#f0d9bd}
+.gold-button{background:#efc783;color:#201728;border-color:#efc783;font-weight:700;min-height:48px;padding-inline:32px;letter-spacing:.07em}
+.gold-button:hover{background:#ffdda3}
+.title-meta{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:.875rem;color:#f4dcb7}
+.title-meta span{display:inline-block;width:18px;height:1px;background:#bd9c69}
+.atlas-page{width:min(100%,1000px);margin:auto;padding:clamp(16px,4vw,40px) clamp(16px,5vw,48px) 26px}
+.front-end:has(.atlas-page:not([hidden])){background:linear-gradient(#181625f0,#15141fee 42%,#13131e),url("art/34-thorn-crown-hall.jpg") center top / cover fixed}
+.atlas-nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #80694d;padding-bottom:12px;color:#e6c38b;font-size:.875rem}
+.atlas-nav button{background:#252033;border-color:#715d57}
+.atlas-heading{padding:24px 0 19px}
+.atlas-heading-row{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.atlas-heading h2{font-size:clamp(2.3rem,5.6vw,4rem);letter-spacing:.035em}
+.atlas-heading h2[tabindex="-1"]:focus{outline:none}
+.atlas-heading p{margin-top:6px;color:#e7ceb3;font-size:.925rem}
+.atlas-heading #atlas-count{white-space:nowrap;color:#ffdaa2;font-variant-numeric:tabular-nums}
+.mode-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mode-path{display:flex;align-items:flex-start;justify-content:flex-end;flex-direction:column;text-align:left;min-height:clamp(200px,30vw,340px);padding:clamp(16px,3vw,30px);border-color:#ab895d;background:linear-gradient(0deg,#171421 3%,#171421e0 26%,#17142115 90%),url("art/01-home.jpg") center / cover}
+.mode-path[data-mode="duo"]{background-image:linear-gradient(0deg,#171421 3%,#171421e0 26%,#17142115 90%),url("art/20-lantern-ferry.jpg")}
+.mode-path:hover{border-color:#ffd797;background-color:#34233b;box-shadow:inset 0 0 0 2px #ffd79750}
+.mode-path strong{font:700 clamp(1.65rem,4vw,2.9rem)/1.2 "Songti SC","SimSun",serif}
+.mode-path span{font-size:.875rem;margin-top:9px;color:#f2dabf}
+.level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.15vw,12px);max-width:720px;margin-inline:auto}
+.level-tile{aspect-ratio:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:clamp(7px,1.4vw,13px);border-color:#aa875c;background:linear-gradient(180deg,#1b1526ef,#1b142961 72%,#1b1429d9),var(--land) center / cover;overflow:hidden}
+.level-tile:hover:not(:disabled){background:linear-gradient(180deg,#32223bea,#32223b55 72%,#30203dd9),var(--land) center / cover;border-color:#ffd28b}
+.level-tile:disabled{opacity:1;color:#dbccdc;border-color:#54465c;background:linear-gradient(180deg,#201b2bef,#1b1725b5),var(--land) center / cover}
+.tile-number{font:700 clamp(1.12rem,2.8vw,2.1rem)/1 Georgia,serif;color:#ffd48d;font-variant-numeric:lining-nums tabular-nums}
+.level-tile:disabled .tile-number{color:#d7bfd6}
+.tile-name{font-size:clamp(.875rem,1.65vw,1rem);line-height:1.2;overflow-wrap:anywhere}
+.tile-mark{position:absolute;bottom:6px;left:clamp(7px,1.4vw,13px);padding:0 5px;background:#241a2b;color:#f2d7ae;font-size:.875rem}
+.tile-mark[data-rank]{background:#edc387;color:#22182b;font-weight:800;font-family:Georgia,serif}
+.tile-mark[data-rank="SSS"],.tile-mark[data-rank="SS"]{background:#b8eadc;color:#10302d}
+.tile-latest{outline:1px solid #b8eadc;outline-offset:2px}
+.run-result,#atlas-error{margin:0 auto 13px;max-width:720px;padding:8px 12px;background:#262134;border-block:1px solid #8a735a;color:#ffebcc}
+.atlas-foot{margin:16px auto 0;max-width:720px;color:#ddc5b2;font-size:.875rem}
+@media(max-width:600px){
+  .title-screen{align-items:end;padding:36px 28px 55px;background-position:62% center}
+  .title-screen::before{background:linear-gradient(0deg,#181423 3%,#191525ed 29%,#1b172576 69%,#17172520)}
+  .mode-paths{grid-template-columns:1fr;gap:10px}
+  .mode-path{min-height:148px}
+  .level-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile-mark{bottom:4px}
+}
+@media(max-width:420px){.level-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一场关于精灵、哥布林和剩余精力的像素恋爱试炼。">
+  <title>哥布林恋爱试炼</title>
+  <link rel="stylesheet" href="adventure.css">
+  <link rel="stylesheet" href="atlas.css">
+  <script type="module" src="platform-game.js"></script>
+</head>
+<body>
+  <div id="front-end" class="front-end">
+    <section id="title-screen" class="title-screen" aria-labelledby="title-name">
+      <div class="title-copy">
+        <svg class="sigil" viewBox="0 0 64 34" fill="none" aria-hidden="true"><path d="M0 17h21L32 3l11 14h21M15 17l17 14 17-14M32 10v14M26 17h12" stroke="currentColor" stroke-width="1.5"/></svg>
+        <h1 id="title-name">哥布林<br>恋爱试炼</h1>
+        <p>沿灯火穿过月影森林。听清精灵的话，再决定要不要把矛掷出去。</p>
+        <button id="begin" class="gold-button" type="button">开始游戏</button>
+        <p class="title-meta">20 关<span></span>单人 / 同屏双人</p>
+      </div>
+    </section>
+    <section id="mode-screen" class="atlas-page" aria-labelledby="mode-heading" hidden>
+      <nav class="atlas-nav"><button id="back-title" type="button">返回标题</button><span>哥布林恋爱试炼</span></nav>
+      <div class="atlas-heading"><h2 id="mode-heading" tabindex="-1">谁来赴约？</h2><p>单人和双人分别保存关卡与最高评级。</p></div>
+      <div class="mode-paths">
+        <button class="mode-path" data-mode="solo" type="button"><strong>单人冒险</strong><span>WASD / 方向键 · F 或空格投矛</span></button>
+        <button class="mode-path" data-mode="duo" type="button"><strong>同屏双人</strong><span>1P：WASD + F　2P：方向键 + L</span></button>
+      </div>
+    </section>
+    <section id="atlas-screen" class="atlas-page" aria-labelledby="atlas-heading" hidden>
+      <nav class="atlas-nav"><button id="back-mode" type="button">切换模式</button><span id="atlas-mode"></span></nav>
+      <div class="atlas-heading atlas-heading-row">
+        <div><h2 id="atlas-heading" tabindex="-1">月庭地图</h2><p id="atlas-hint">选择一关开始试炼。</p></div>
+        <p id="atlas-count"></p>
+      </div>
+      <p class="run-result" id="run-result" role="status" hidden></p>
+      <p id="atlas-error" role="alert" hidden></p>
+      <div id="level-grid" class="level-grid" aria-label="20 个关卡"></div>
+      <p class="atlas-foot">评级按答对题数和剩余血量结算；重玩只保留最高评级。</p>
+    </section>
+  </div>
+  <main id="game-screen" hidden>
+    <header>
+      <div><p class="eyebrow">20 关 · 单人冒险 / 同屏双人</p><h1>哥布林恋爱试炼</h1></div>
+      <div class="actions"><button id="voice" type="button" aria-pressed="true">语音开启</button><button id="pause" type="button">暂停</button><button id="restart" type="button">返回选关</button></div>
+    </header>
+    <div class="status">
+      <span id="chapter"></span><span>生命 <meter id="hp" max="100" value="100"></meter> <b id="health">100</b></span>
+      <span>矛伤 <b id="attack">5</b></span><span>连对 <b id="condition">0</b></span>
+      <span>长矛 <b id="gear">0</b></span>
+    </div>
+    <section class="stage" aria-label="游戏场景">
+      <canvas id="view" width="640" height="360" tabindex="-1" aria-label="平台战斗场景"></canvas>
+      <div class="message"><strong>露弥 · 传声贝</strong><span id="message" aria-live="polite"></span></div>
+      <div class="location"><h2 id="place"></h2><span id="event"></span></div>
+      <div id="bossbar" hidden><span id="enemy-name"></span><meter id="boss-meter" max="100" value="100"></meter><span id="timer"></span></div>
+      <div id="splash" hidden><div><h2 id="splash-title"></h2><p id="splash-body"></p>
+      <button id="start" type="button">继续</button></div></div>
+    </section>
+    <div class="controls" aria-label="行动控制">
+      <span id="controls-help"></span>
+      <span id="special">大招 · 0</span>
+      <span id="super">超级大招 · 0</span>
+    </div>
+    <section class="panel" aria-label="当前事件">
+      <div class="conversation"><img id="portrait" src="art/elf-princess.png" loading="lazy" hidden alt=""><div><p class="eyebrow" id="speaker">战斗通报</p><p id="dialogue"></p><button id="replay-elf" type="button" hidden>重听精灵</button><p id="voice-feedback" role="status"></p><p id="feedback" aria-live="polite"></p></div></div>
+      <div id="choices" aria-label="行动选项"></div>
+    </section>
+    <footer>S / ↓ 加方向滑铲 · 1–4 接话 · Esc 暂停 · 单人和双人分别保存解锁关卡</footer>
+  </main>
+</body>
+</html>
