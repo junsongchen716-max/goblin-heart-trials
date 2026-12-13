@@ -4,11 +4,17 @@
 
 ## 游戏截图
 
-| 月庭标题页 | 20 关地图 |
-| --- | --- |
-| ![月庭夜景与开始游戏按钮](screenshots/title.png) | ![20 个关卡的像素场景方格](screenshots/atlas.png) |
+![月庭夜景与开始游戏按钮](screenshots/title.png)
 
-![双人模式下与野猪交战，画面下方是精灵题目与回答选项](screenshots/battle.png)
+| 单人／双人选择 | 20 关地图 |
+| --- | --- |
+| ![单人冒险和同屏双人的模式选择](screenshots/mode.png) | ![20 个关卡的像素场景方格](screenshots/atlas.png) |
+
+| 风车田野 · 精灵来信 | 风车田野 · 怪物遭遇战 |
+| --- | --- |
+| ![第二关风车田野，男精灵的对话和答题选项](screenshots/dialogue.png) | ![哥布林对阵溪谷水怪和赤尾火狐](screenshots/battle.png) |
+
+![月庭男精灵决斗：暂停出题，使用决斗长矛迎战](screenshots/duel.png)
 
 ## 本地运行
 
